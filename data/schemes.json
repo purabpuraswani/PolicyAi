@@ -1,0 +1,664 @@
+[
+  {
+    "scheme_id": "central-pm-kisan-001",
+    "scheme_name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "category": "Agriculture and Farmer Support",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "government_level": "Central",
+    "summary": "Income support scheme for eligible landholding farmer families through direct benefit transfer.",
+    "objective": "Provide financial assistance to small and eligible farmer families to support agricultural and household needs.",
+    "target_beneficiaries": [
+      "Landholding farmer families",
+      "Small and marginal farmers"
+    ],
+    "eligibility": {
+      "citizenship": "Indian citizen",
+      "occupation": [
+        "Farmer"
+      ],
+      "landholding_required": true,
+      "income_limit": null,
+      "age_range": {
+        "min": 18,
+        "max": null
+      },
+      "gender": "Any",
+      "location": "All India",
+      "other_conditions": [
+        "Applicant should belong to a farmer family with cultivable land records",
+        "Institutional landholders are generally excluded",
+        "Certain income tax payers and constitutional post holders are excluded"
+      ]
+    },
+    "benefits": [
+      "Financial assistance of INR 6000 per year",
+      "Amount is typically released in three equal installments via DBT"
+    ],
+    "exclusions": [
+      "Institutional landholders",
+      "Income tax payers in excluded categories",
+      "Serving or retired officers in excluded constitutional or government categories"
+    ],
+    "documents_required": [
+      "Aadhaar card",
+      "Land records",
+      "Bank account details",
+      "Mobile number"
+    ],
+    "application_mode": [
+      "Online",
+      "CSC",
+      "State nodal registration support"
+    ],
+    "application_steps": [
+      "Collect Aadhaar, bank details, and landholding information",
+      "Register through the official portal or approved service center",
+      "Submit identity and land verification details",
+      "Wait for verification by state and central authorities",
+      "Receive installments in linked bank account after approval"
+    ],
+    "official_portal": "https://pmkisan.gov.in",
+    "tags": [
+      "farmers",
+      "dbt",
+      "agriculture",
+      "income-support"
+    ],
+    "states_applicable": [
+      "All States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Is this scheme only for small farmers?",
+        "answer": "It is targeted at eligible landholding farmer families, subject to official exclusion rules."
+      },
+      {
+        "question": "How is the benefit paid?",
+        "answer": "The benefit is generally transferred directly to the beneficiary's bank account through DBT."
+      }
+    ]
+  },
+  {
+    "scheme_id": "central-pmjay-002",
+    "scheme_name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+    "category": "Health Insurance",
+    "ministry": "National Health Authority",
+    "government_level": "Central",
+    "summary": "Public health assurance scheme providing hospital coverage to eligible families.",
+    "objective": "Reduce catastrophic health expenditure for vulnerable families by covering secondary and tertiary hospitalization.",
+    "target_beneficiaries": [
+      "Economically vulnerable families",
+      "Eligible rural and urban households"
+    ],
+    "eligibility": {
+      "citizenship": "Indian citizen",
+      "occupation": [],
+      "landholding_required": false,
+      "income_limit": null,
+      "age_range": {
+        "min": 0,
+        "max": null
+      },
+      "gender": "Any",
+      "location": "All India, subject to implementation coverage",
+      "other_conditions": [
+        "Eligibility is usually based on deprivation and occupational criteria from recognized socio-economic records",
+        "No separate enrollment fee is generally required for eligible families"
+      ]
+    },
+    "benefits": [
+      "Annual health cover up to INR 5 lakh per eligible family",
+      "Cashless treatment at empaneled hospitals",
+      "Coverage for many secondary and tertiary procedures"
+    ],
+    "exclusions": [
+      "Households not matching recognized eligibility records",
+      "Procedures outside approved package lists may not be covered"
+    ],
+    "documents_required": [
+      "Identity proof",
+      "Family identification or ration-linked record where applicable",
+      "Mobile number"
+    ],
+    "application_mode": [
+      "Hospital verification",
+      "Official beneficiary portal",
+      "Help center support"
+    ],
+    "application_steps": [
+      "Check beneficiary status through the official portal or help center",
+      "Verify identity using approved documents",
+      "Visit an empaneled hospital if treatment is required",
+      "Hospital validates eligibility and initiates cashless claim process"
+    ],
+    "official_portal": "https://pmjay.gov.in",
+    "tags": [
+      "health",
+      "insurance",
+      "hospital",
+      "cashless"
+    ],
+    "states_applicable": [
+      "Participating States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Does the beneficiary need to pay a premium?",
+        "answer": "Eligible families generally do not pay a direct premium for listed benefits under the scheme."
+      },
+      {
+        "question": "Can treatment be taken outside the home state?",
+        "answer": "Portability is supported at empaneled hospitals, subject to official scheme rules."
+      }
+    ]
+  },
+  {
+    "scheme_id": "central-pmayu-003",
+    "scheme_name": "Pradhan Mantri Awas Yojana Urban (PMAY-U)",
+    "category": "Housing",
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "government_level": "Central",
+    "summary": "Urban housing support scheme for eligible families under defined verticals including affordable housing and beneficiary-led construction.",
+    "objective": "Promote affordable housing access for eligible urban households, especially economically weaker and low-income groups.",
+    "target_beneficiaries": [
+      "Urban poor",
+      "Economically weaker sections",
+      "Low income groups",
+      "Middle income groups under applicable verticals"
+    ],
+    "eligibility": {
+      "citizenship": "Indian citizen",
+      "occupation": [],
+      "landholding_required": false,
+      "income_limit": {
+        "notes": "Income-based eligibility depends on scheme vertical and category such as EWS, LIG, or MIG."
+      },
+      "age_range": {
+        "min": 18,
+        "max": null
+      },
+      "gender": "Any",
+      "location": "Urban areas",
+      "other_conditions": [
+        "Applicant family should not own a pucca house in India under applicable conditions",
+        "Eligibility depends on selected housing vertical and local implementation"
+      ]
+    },
+    "benefits": [
+      "Interest subsidy for eligible beneficiaries under specific components",
+      "Financial support for construction or housing acquisition under applicable verticals",
+      "Support for affordable urban housing initiatives"
+    ],
+    "exclusions": [
+      "Applicants already owning a pucca house under disqualifying conditions",
+      "Applications outside eligible urban jurisdictions"
+    ],
+    "documents_required": [
+      "Identity proof",
+      "Address proof",
+      "Income proof",
+      "Property or land-related documents where applicable",
+      "Bank account details"
+    ],
+    "application_mode": [
+      "Online",
+      "Urban local body office",
+      "Common service support"
+    ],
+    "application_steps": [
+      "Identify the applicable PMAY-U component",
+      "Gather identity, income, and residence documents",
+      "Submit the application through the official system or local authority",
+      "Complete verification by urban local body and scheme authorities",
+      "Receive subsidy or sanctioned assistance if approved"
+    ],
+    "official_portal": "https://pmay-urban.gov.in",
+    "tags": [
+      "housing",
+      "urban",
+      "subsidy",
+      "home"
+    ],
+    "states_applicable": [
+      "Urban areas across participating States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Who can apply for PMAY-U?",
+        "answer": "Eligible urban households may apply depending on the component, income category, and ownership conditions."
+      },
+      {
+        "question": "Is it only for buying homes?",
+        "answer": "No. Depending on the component, it may support construction, enhancement, or credit-linked subsidy."
+      }
+    ]
+  },
+  {
+    "scheme_id": "central-sukanya-004",
+    "scheme_name": "Sukanya Samriddhi Yojana",
+    "category": "Savings and Girl Child Welfare",
+    "ministry": "Ministry of Finance",
+    "government_level": "Central",
+    "summary": "Small savings scheme designed to support long-term financial security for a girl child.",
+    "objective": "Encourage savings for the education and future needs of girl children through a protected long-term deposit instrument.",
+    "target_beneficiaries": [
+      "Girl children",
+      "Parents or legal guardians of girl children"
+    ],
+    "eligibility": {
+      "citizenship": "Indian resident account holder conditions apply",
+      "occupation": [],
+      "landholding_required": false,
+      "income_limit": null,
+      "age_range": {
+        "min": 0,
+        "max": 10
+      },
+      "gender": "Female child",
+      "location": "All India",
+      "other_conditions": [
+        "Account is opened in the name of the girl child by a parent or legal guardian",
+        "Opening is generally allowed up to the prescribed age limit from birth"
+      ]
+    },
+    "benefits": [
+      "Long-term savings instrument for girl child",
+      "Interest accrual as per notified rates",
+      "Supports future education and related needs"
+    ],
+    "exclusions": [
+      "Girl child outside the prescribed age condition at the time of account opening",
+      "Accounts not complying with official small savings rules"
+    ],
+    "documents_required": [
+      "Birth certificate of girl child",
+      "Identity proof of guardian",
+      "Address proof of guardian",
+      "Photographs as required by institution"
+    ],
+    "application_mode": [
+      "Post office",
+      "Authorized bank branch"
+    ],
+    "application_steps": [
+      "Visit an authorized bank or post office",
+      "Fill the account opening form",
+      "Submit the girl child's birth proof and guardian KYC documents",
+      "Deposit the initial amount as per current rules",
+      "Continue contributions within the prescribed period"
+    ],
+    "official_portal": "https://www.indiapost.gov.in",
+    "tags": [
+      "girl-child",
+      "savings",
+      "education",
+      "small-savings"
+    ],
+    "states_applicable": [
+      "All States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Who opens the account?",
+        "answer": "A parent or legal guardian opens the account in the name of the eligible girl child."
+      },
+      {
+        "question": "Where can the account be opened?",
+        "answer": "It can generally be opened at authorized post offices and participating bank branches."
+      }
+    ]
+  },
+  {
+    "scheme_id": "central-standup-005",
+    "scheme_name": "Stand-Up India",
+    "category": "Entrepreneurship and Business Finance",
+    "ministry": "Department of Financial Services",
+    "government_level": "Central",
+    "summary": "Credit support initiative for entrepreneurship among women and SC or ST borrowers for greenfield enterprises.",
+    "objective": "Promote inclusive entrepreneurship by facilitating institutional credit access for underrepresented founders.",
+    "target_beneficiaries": [
+      "Women entrepreneurs",
+      "SC entrepreneurs",
+      "ST entrepreneurs"
+    ],
+    "eligibility": {
+      "citizenship": "Indian citizen",
+      "occupation": [
+        "Entrepreneur",
+        "Prospective business owner"
+      ],
+      "landholding_required": false,
+      "income_limit": null,
+      "age_range": {
+        "min": 18,
+        "max": null
+      },
+      "gender": "Any, with dedicated support for women",
+      "location": "All India",
+      "other_conditions": [
+        "Loan is intended for a greenfield enterprise",
+        "In non-individual enterprises, required ownership conditions apply for eligible category control"
+      ]
+    },
+    "benefits": [
+      "Bank loan support for greenfield enterprise setup",
+      "Credit facilitation and handholding support through linked ecosystem partners",
+      "Support for entrepreneurship in manufacturing, services, trading, or allied sectors subject to official rules"
+    ],
+    "exclusions": [
+      "Existing non-greenfield business proposals under disallowed conditions",
+      "Applicants not meeting ownership or category requirements"
+    ],
+    "documents_required": [
+      "Identity proof",
+      "Category certificate where applicable",
+      "Business plan",
+      "Address proof",
+      "Bank-related financial documents"
+    ],
+    "application_mode": [
+      "Online portal",
+      "Scheduled bank branch"
+    ],
+    "application_steps": [
+      "Prepare business plan and eligibility documents",
+      "Register on the official Stand-Up India portal or visit a scheduled bank branch",
+      "Submit applicant profile, business details, and supporting records",
+      "Undergo bank appraisal and verification",
+      "Receive sanction subject to approval"
+    ],
+    "official_portal": "https://www.standupmitra.in",
+    "tags": [
+      "entrepreneurship",
+      "women",
+      "sc",
+      "st",
+      "credit"
+    ],
+    "states_applicable": [
+      "All States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Is this scheme for existing businesses?",
+        "answer": "It is primarily meant for greenfield enterprises, subject to official rules and bank assessment."
+      },
+      {
+        "question": "Can women founders apply?",
+        "answer": "Yes. Women entrepreneurs are a core beneficiary group under the scheme."
+      }
+    ]
+  },
+  {
+    "scheme_id": "central-pmegp-006",
+    "scheme_name": "Prime Minister's Employment Generation Programme (PMEGP)",
+    "category": "Employment and Micro Enterprise",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises",
+    "government_level": "Central",
+    "summary": "Credit-linked subsidy scheme for generating self-employment opportunities through micro-enterprise creation.",
+    "objective": "Support the setup of new micro-enterprises in rural and urban areas and promote local employment generation.",
+    "target_beneficiaries": [
+      "Prospective micro-entrepreneurs",
+      "Self-help groups under eligible conditions",
+      "Cooperative and registered institutions under applicable rules"
+    ],
+    "eligibility": {
+      "citizenship": "Indian citizen",
+      "occupation": [
+        "Entrepreneur",
+        "Job seeker",
+        "Self-help group member"
+      ],
+      "landholding_required": false,
+      "income_limit": null,
+      "age_range": {
+        "min": 18,
+        "max": null
+      },
+      "gender": "Any",
+      "location": "All India",
+      "other_conditions": [
+        "Project should generally be a new unit",
+        "Educational criteria may apply above certain project cost thresholds",
+        "Eligibility depends on project type and implementing agency rules"
+      ]
+    },
+    "benefits": [
+      "Credit-linked subsidy support for eligible new micro-enterprises",
+      "Encourages self-employment and local job creation",
+      "Applicable across rural and urban project categories subject to official norms"
+    ],
+    "exclusions": [
+      "Existing units under disallowed conditions",
+      "Ineligible project categories and activities"
+    ],
+    "documents_required": [
+      "Identity proof",
+      "Educational certificate where required",
+      "Project report",
+      "Category certificate where applicable",
+      "Address proof"
+    ],
+    "application_mode": [
+      "Online portal",
+      "Implementing agency follow-up",
+      "Bank processing"
+    ],
+    "application_steps": [
+      "Select a viable project idea",
+      "Prepare project report and supporting documents",
+      "Apply through the official PMEGP portal",
+      "Attend verification or interview if required",
+      "Complete bank appraisal and subsidy-linked sanction process"
+    ],
+    "official_portal": "https://www.kviconline.gov.in",
+    "tags": [
+      "employment",
+      "micro-enterprise",
+      "subsidy",
+      "msme"
+    ],
+    "states_applicable": [
+      "All States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Does the scheme support new units only?",
+        "answer": "Yes, it is generally designed for new micro-enterprise projects, subject to official conditions."
+      },
+      {
+        "question": "Can rural applicants apply?",
+        "answer": "Yes. The scheme covers both rural and urban areas through eligible channels."
+      }
+    ]
+  },
+  {
+    "scheme_id": "central-npscholar-007",
+    "scheme_name": "Central Sector Scheme of Scholarship for College and University Students",
+    "category": "Education and Scholarship",
+    "ministry": "Department of Higher Education",
+    "government_level": "Central",
+    "summary": "Merit-based scholarship support for eligible students pursuing higher education.",
+    "objective": "Assist meritorious students from financially constrained backgrounds in continuing college or university studies.",
+    "target_beneficiaries": [
+      "Students pursuing higher education",
+      "Meritorious students meeting prescribed criteria"
+    ],
+    "eligibility": {
+      "citizenship": "Indian citizen",
+      "occupation": [
+        "Student"
+      ],
+      "landholding_required": false,
+      "income_limit": {
+        "notes": "Family income ceiling applies as per prevailing scholarship guidelines."
+      },
+      "age_range": {
+        "min": 17,
+        "max": null
+      },
+      "gender": "Any",
+      "location": "All India",
+      "other_conditions": [
+        "Applicant must satisfy merit and course-related conditions under the scheme guidelines",
+        "Renewal depends on academic performance and continuity conditions"
+      ]
+    },
+    "benefits": [
+      "Scholarship assistance for eligible higher education students",
+      "Renewal support subject to continuation and performance conditions"
+    ],
+    "exclusions": [
+      "Students not meeting merit or income rules",
+      "Applicants enrolled in ineligible course categories under official guidelines"
+    ],
+    "documents_required": [
+      "Academic marksheet",
+      "Income certificate",
+      "Identity proof",
+      "Bank account details",
+      "Institution verification"
+    ],
+    "application_mode": [
+      "National Scholarship Portal"
+    ],
+    "application_steps": [
+      "Create or access account on the scholarship portal",
+      "Fill personal, academic, and income details",
+      "Upload required documents",
+      "Submit for institutional and official verification",
+      "Receive scholarship if approved"
+    ],
+    "official_portal": "https://scholarships.gov.in",
+    "tags": [
+      "scholarship",
+      "students",
+      "education",
+      "higher-education"
+    ],
+    "states_applicable": [
+      "All States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Is renewal automatic?",
+        "answer": "Renewal usually requires continued eligibility and academic performance under current rules."
+      },
+      {
+        "question": "Where do students apply?",
+        "answer": "Applications are generally submitted through the National Scholarship Portal."
+      }
+    ]
+  },
+  {
+    "scheme_id": "central-nulm-008",
+    "scheme_name": "Deendayal Antyodaya Yojana National Urban Livelihoods Mission (DAY-NULM)",
+    "category": "Urban Livelihood and Skill Support",
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "government_level": "Central",
+    "summary": "Urban poverty alleviation mission supporting livelihoods, skilling, self-employment, and shelter-linked interventions for vulnerable urban households.",
+    "objective": "Reduce urban poverty by enabling gainful self-employment, wage employment, skill development, and access to support institutions.",
+    "target_beneficiaries": [
+      "Urban poor households",
+      "Self-help groups",
+      "Street vendors under applicable components",
+      "Urban youth seeking skill support"
+    ],
+    "eligibility": {
+      "citizenship": "Indian citizen",
+      "occupation": [
+        "Urban worker",
+        "Street vendor",
+        "Self-help group member",
+        "Job seeker"
+      ],
+      "landholding_required": false,
+      "income_limit": {
+        "notes": "Urban poverty and mission-specific local eligibility conditions apply."
+      },
+      "age_range": {
+        "min": 18,
+        "max": null
+      },
+      "gender": "Any",
+      "location": "Urban areas",
+      "other_conditions": [
+        "Eligibility depends on mission component such as self-employment, skilling, or shelter support",
+        "Urban local body implementation rules may apply"
+      ]
+    },
+    "benefits": [
+      "Livelihood promotion and skill training support",
+      "Self-help group formation and strengthening",
+      "Support for self-employment and micro-enterprise under eligible mission components",
+      "Urban shelter and support services under selected interventions"
+    ],
+    "exclusions": [
+      "Applicants outside urban mission coverage",
+      "Applicants not satisfying the relevant component conditions"
+    ],
+    "documents_required": [
+      "Identity proof",
+      "Urban residence proof",
+      "Income or poverty-related certificate where required",
+      "Bank details",
+      "Photographs"
+    ],
+    "application_mode": [
+      "Urban local body office",
+      "Mission office",
+      "Linked portals where available"
+    ],
+    "application_steps": [
+      "Identify the relevant DAY-NULM component",
+      "Visit the local implementing body or mission office",
+      "Submit identity, residence, and supporting documents",
+      "Complete group formation, training, or enterprise process as applicable",
+      "Receive assistance after approval under the selected component"
+    ],
+    "official_portal": "https://mohua.gov.in",
+    "tags": [
+      "urban-poverty",
+      "livelihood",
+      "skill",
+      "self-help-group"
+    ],
+    "states_applicable": [
+      "Urban areas across participating States and Union Territories"
+    ],
+    "language": "English",
+    "source_type": "Structured sample record",
+    "source_updated_at": "2026-03-17",
+    "faqs": [
+      {
+        "question": "Does this scheme offer only training?",
+        "answer": "No. It may include skilling, self-help group strengthening, self-employment, and other urban livelihood support depending on the component."
+      },
+      {
+        "question": "Who should contact first?",
+        "answer": "Applicants should usually contact the local urban body or implementing mission office for the relevant component."
+      }
+    ]
+  }
+]

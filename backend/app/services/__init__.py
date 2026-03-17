@@ -1,0 +1,1 @@
+"""Service layer for loading data and running the recommendation pipeline."""

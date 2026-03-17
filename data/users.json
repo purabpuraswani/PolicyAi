@@ -1,0 +1,86 @@
+[
+  {
+    "user_id": "20743fcccfcb148001d62432dba98b33",
+    "full_name": "New User",
+    "email": "newuser_20260317124716@policyai.app",
+    "password_hash": "f51f9ca5745fc7288085d3d7c738528cafeebfe549abc2398585c3ed277ee430",
+    "profile": {
+      "age": null,
+      "gender": null,
+      "occupation": null,
+      "location": null,
+      "annual_income": null,
+      "category": null,
+      "is_farmer": null,
+      "wants_healthcare": null,
+      "wants_housing": null,
+      "wants_education_support": null,
+      "wants_business_support": null
+    },
+    "created_at": "2026-03-17T07:17:16.293729+00:00",
+    "updated_at": "2026-03-17T07:17:16.293729+00:00"
+  },
+  {
+    "user_id": "8df430ed97755b6d478dff6416ece6b9",
+    "full_name": "purab",
+    "email": "purabpuraswani@gmail.com",
+    "password_hash": "646d688cfa2e5f7476283a51acf4c5a8fe10667ca619a8bd9d5c8910c60e67f4",
+    "profile": {
+      "age": null,
+      "gender": null,
+      "occupation": null,
+      "location": null,
+      "annual_income": null,
+      "category": null,
+      "is_farmer": null,
+      "wants_healthcare": null,
+      "wants_housing": null,
+      "wants_education_support": null,
+      "wants_business_support": null
+    },
+    "created_at": "2026-03-17T07:18:41.159981+00:00",
+    "updated_at": "2026-03-17T07:18:41.159981+00:00"
+  },
+  {
+    "user_id": "e83c5ab073d8e27d1e97e48c63ac4fb7",
+    "full_name": "purab",
+    "email": "purab@gmail.com",
+    "password_hash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "profile": {
+      "age": 20,
+      "gender": null,
+      "occupation": "farmer",
+      "location": "mumbai",
+      "annual_income": 500000,
+      "category": null,
+      "is_farmer": false,
+      "wants_healthcare": false,
+      "wants_housing": false,
+      "wants_education_support": false,
+      "wants_business_support": false
+    },
+    "created_at": "2026-03-17T07:33:44.146196+00:00",
+    "updated_at": "2026-03-17T07:49:50.379847+00:00"
+  },
+  {
+    "user_id": "75e1447a827b8ac673eb5574567dd38e",
+    "full_name": "ajay",
+    "email": "ajay@gmail.com",
+    "password_hash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "profile": {
+      "age": 50,
+      "gender": null,
+      "occupation": "teacher",
+      "location": "kerla",
+      "annual_income": 500000,
+      "category": null,
+      "is_farmer": false,
+      "wants_healthcare": false,
+      "wants_housing": false,
+      "wants_education_support": false,
+      "wants_business_support": false
+    },
+    "created_at": "2026-03-17T08:54:04.280508+00:00",
+    "updated_at": "2026-03-17T08:55:00.447666+00:00"
+  }
+]
