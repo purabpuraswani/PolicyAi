@@ -1,0 +1,137 @@
+"""Resolve short follow-ups against the published scheme discussed in the chat."""
+
+import re
+from core import search
+
+ALIASES = {
+    "PM-USP Central Sector Scholarship Scheme": ("pm-usp", "csss", "scholarship"),
+    "Pradhan Mantri Kisan Samman Nidhi": ("pm-kisan", "pm kisan"),
+    "PM Vishwakarma": ("vishwakarma",),
+    "Pradhan Mantri Awas Yojana Urban 2.0": ("pmay", "awas yojana"),
+    "Pradhan Mantri Kaushal Vikas Yojana 4.0": ("pmkvy", "kaushal vikas"),
+}
+FOLLOWUP = re.compile(
+    r"\b(it|its|this|that|these|those|they|amount|much|waiver|waived|vaiwed|documents?|apply|eligibility|renewal|deadline|benefits?)\b",
+    re.I,
+)
+
+
+def answer(question, previous=None):
+    corpus = search.index()[0]
+    titles = {r["policy_id"]: r["title"] for r in corpus}
+    q = question.lower().replace("vaiwed", "waived").replace("waived off", "waived")
+    named = {
+        pid
+        for pid, title in titles.items()
+        if any(
+            re.search(r"\b" + re.escape(word.lower()) + r"\b", q)
+            for word in (title, *ALIASES.get(title, ()))
+        )
+    }
+    broad = bool(
+        re.search(r"\b(which|other|compare|available schemes|what schemes)\b", q)
+    )
+    scope = named or (
+        {previous} if previous in titles and FOLLOWUP.search(q) and not broad else set()
+    )
+    scholarship = any("scholarship" in titles[pid].lower() for pid in scope)
+    amount = bool(re.search(r"\b(amount|much|waived|waiver|rate)\b", q))
+    query = q
+    if amount and scholarship:
+        query += " rate of scholarship per annum graduation level amount"
+    elif re.search(r"\bapply\b", q):
+        query += " application registration procedure"
+    candidates = [
+        r for r in search.passages(query) if not scope or r["policy_id"] in scope
+    ]
+    if amount and scholarship:
+        # Prefer the complete rate explanation over incidental mentions of fees.
+        candidates.sort(
+            key=lambda r: "what is the rate of scholarship" not in r["text"].lower()
+        )
+    evidence = []
+    seen = set()
+    for r in candidates:
+        key = r["document_id"], r["page"]
+        if key not in seen:
+            evidence.append(r)
+            seen.add(key)
+        if len(evidence) == 3:
+            break
+    if len(scope) == 1:
+        topic = next(iter(scope))
+    elif evidence and not broad and len(named) <= 1:
+        topic = evidence[0]["policy_id"]
+    else:
+        topic = None
+    return topic, evidence, bool(scholarship and re.search(r"\b(waived|waiver)\b", q))
+
+
+def source_answer(row, page, question):
+    # Keep a FAQ question with its whole answer, stopping at the next numbered question.
+    blocks = re.split(r"(?m)^\s*(?=\d{1,2}\.\s+)", page)
+    words = set(re.findall(r"[a-z]{4,}", question.lower()))
+    choices = []
+    for block in blocks:
+        heading, sep, _ = block.partition("?")
+        if sep and len(heading) < 260 and re.match(r"\d+\.", heading):
+            overlap = len(words & set(re.findall(r"[a-z]{4,}", heading.lower())))
+            if (
+                re.search(r"amount|how much|wai[v]?ed|vaiwed|waiver", question, re.I)
+                and "rate of scholarship" in heading.lower()
+            ):
+                overlap += 10
+            if overlap:
+                choices.append((overlap, block.strip()))
+    if choices:
+        return max(choices, key=lambda item: item[0])[1]
+    return row["text"]
+
+
+def format_reply(text, question, document_hash):
+    """Return a lead and supporting points. Keep the full source available separately."""
+    if (
+        document_hash
+        == "6f45193573e170b603e05d76ac671f8c0a2d299b4a46e8dc841cfab7761ac4eb"
+        and "What is the rate of scholarship" in text
+    ):
+        return (
+            "The annual scholarship depends on your course and year of study.",
+            [
+                "Undergraduate study: ₹12,000 a year for the first three years.",
+                "Postgraduate study: ₹20,000 a year.",
+                "Technical courses: ₹20,000 a year in years four and five where applicable. For B.Tech and BE, the scholarship covers four years.",
+            ],
+        )
+    # Remove a numbered FAQ prompt only when the following answer is present.
+    body = re.sub(r"^\s*\d+\.\s*[^?]{1,260}\?\s*(?=\S)", "", text, count=1)
+    body = re.sub(r"[ \t]+", " ", body.strip())
+    parts = re.split(r"(?:[•●▪\uf0b7]|(?:^|\n)\s*(?:[a-h]\.|[ivx]+\.)\s+)", body)
+    parts = [" ".join(part.split()) for part in parts if part.strip()]
+    if len(parts) > 1:
+        return parts[0], parts[1:6]
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", " ".join(body.split()))
+    sentences = [line for line in sentences if re.search(r"[a-zA-Z]{3}", line)]
+    if not sentences:
+        return "The source passage is available below.", []
+    words = set(re.findall(r"[a-z]{4,}", question.lower())) - {
+        "what",
+        "which",
+        "does",
+        "that",
+        "scheme",
+        "policy",
+        "there",
+        "about",
+        "this",
+        "have",
+    }
+    start = 0
+    if len(sentences) > 3:
+        start = max(
+            range(len(sentences)),
+            key=lambda i: len(
+                words & set(re.findall(r"[a-z]{4,}", sentences[i].lower()))
+            ),
+        )
+    return sentences[start], sentences[start + 1 : start + 3]

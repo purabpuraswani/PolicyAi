@@ -1,0 +1,86 @@
+[
+  {
+    "original_title": "PM-USP Central Sector Scholarship Scheme",
+    "category": "Education and Scholarships",
+    "requested_url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/PM_USP_CSSS_guidelines.pdf",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+    "document_id": 1,
+    "policy_id": 1,
+    "local_filename": "seed_documents\\fb51a629111642e6a8f2e40aeb73f8ea.pdf",
+    "sha256": "0c9e2041dd1b66b4ae0104fdb963c477acae517f183775f0880749ce4812c31b",
+    "downloaded_at": "2026-12-11T13:46:34+00:00",
+    "document_version": "Academic year 2022-23 onwards",
+    "parsing_status": "Parsed",
+    "attempt_errors": [
+      "404 Client Error: Not Found for url: https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/PM_USP_CSSS_guidelines.pdf"
+    ]
+  },
+  {
+    "original_title": "Pradhan Mantri Kisan Samman Nidhi",
+    "category": "Agriculture",
+    "requested_url": "https://www.pmkisan.gov.in/Documents/Revised%20Operational%20Guidelines%20-%20PM-Kisan%20Scheme.pdf",
+    "source_url": "https://www.pmkisan.gov.in/Documents/Revised%20Operational%20Guidelines%20-%20PM-Kisan%20Scheme.pdf",
+    "document_id": 2,
+    "policy_id": 2,
+    "local_filename": "seed_documents\\f2b53e594a8f473d8f51d48319642f38.pdf",
+    "sha256": "5a1d66c706320b784d64b7dc33db3e1938a8bc82338df0967785574c14e2a594",
+    "downloaded_at": "2026-12-11T13:46:34+00:00",
+    "document_version": "Revised 21 June 2019",
+    "parsing_status": "Parsed"
+  },
+  {
+    "original_title": "PM Vishwakarma",
+    "category": "Entrepreneurship and Artisan Support",
+    "requested_url": "https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf",
+    "source_url": "https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf",
+    "document_id": 3,
+    "policy_id": 3,
+    "local_filename": "seed_documents\\e769b0b4bfe84060a89959ddb1a4f8a6.pdf",
+    "sha256": "bea3f55ade5f124ec2eb3be6ec710539aa76b8355d61e8d5e3a773273cd46ebe",
+    "downloaded_at": "2026-12-11T13:46:43+00:00",
+    "document_version": "v30.0",
+    "parsing_status": "Parsed"
+  },
+  {
+    "original_title": "Pradhan Mantri Awas Yojana Urban 2.0",
+    "category": "Housing",
+    "requested_url": "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf",
+    "source_url": "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf",
+    "document_id": 4,
+    "policy_id": 4,
+    "local_filename": "seed_documents\\f58c376b2d01417c8c9c50a2295c7f84.pdf",
+    "sha256": "74c4f6724f6645f08463e9b09009edd3ddd720739bf2a13af0f4bf22fea4b0f3",
+    "downloaded_at": "2026-12-11T13:47:06+00:00",
+    "document_version": "September 2024",
+    "parsing_status": "Parsed"
+  },
+  {
+    "original_title": "Pradhan Mantri Kaushal Vikas Yojana 4.0",
+    "category": "Employment and Skill Development",
+    "requested_url": "https://www.msde.gov.in/static/uploads/2024/02/PMKVY-4.0-Guidelines_final-copy.pdf",
+    "source_url": "https://www.msde.gov.in/static/uploads/2024/02/PMKVY-4.0-Guidelines_final-copy.pdf",
+    "document_id": 5,
+    "policy_id": 5,
+    "local_filename": "seed_documents\\a9f35427cba74348a46cba5813bfa0b8.pdf",
+    "sha256": "ab048f598c35c8db912a38c0bda29b7830e53f5bbf89e3a8436455f1a396f82c",
+    "downloaded_at": "2026-12-11T13:47:07+00:00",
+    "document_version": "4.0",
+    "parsing_status": "Parsed"
+  },
+  {
+    "original_title": "PM-USP Scholarship Frequently Asked Questions",
+    "category": "Education and Scholarships",
+    "requested_url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf",
+    "document_id": 6,
+    "policy_id": 1,
+    "local_filename": "seed_documents\\f96d259bffde4f9dbb4252d192d80542.pdf",
+    "sha256": "6f45193573e170b603e05d76ac671f8c0a2d299b4a46e8dc841cfab7761ac4eb",
+    "downloaded_at": "2026-12-11T13:47:08+00:00",
+    "document_version": "2025-26",
+    "parsing_status": "Parsed",
+    "attempt_errors": [
+      "404 Client Error: Not Found for url: https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf"
+    ]
+  }
+]
