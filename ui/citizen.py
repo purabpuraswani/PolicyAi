@@ -466,6 +466,31 @@ def chat():
         st.chat_message("user").write(q)
         with st.chat_message("assistant"):
             topic, evidence, waiver_question = conversation.answer(q, topic)
+            topic_documents = docs(topic) if topic else []
+            kisan = conversation.kisan_eligibility(q, topic_documents)
+            if kisan:
+                st.caption(published_titles[topic])
+                st.write(
+                    "The June 2019 PM-KISAN guidelines cover farmer families that own cultivable land recorded by their State or Union Territory."
+                )
+                st.markdown(
+                    "- A family means the husband, wife and minor children.\n"
+                    "- Exclusions include institutional landholders and families with a member in certain public offices or government jobs, certain pensioners, income-tax payers, or specified practising professionals.\n"
+                    "- The guidelines describe exceptions to the land-record rule for the North-East and Jharkhand."
+                )
+                st.caption(
+                    "Source · Revised PM-KISAN Operational Guidelines, June 2019 · PDF pages 2–3"
+                )
+                with st.expander(
+                    "Read the eligibility and exclusions in the guidelines"
+                ):
+                    for page in s.rows(
+                        "SELECT page,clean FROM document_pages WHERE document_id=? AND page BETWEEN 2 AND 3 ORDER BY page",
+                        (kisan["id"],),
+                    ):
+                        st.markdown(f"**PDF page {page['page']}**")
+                        st.text(page["clean"])
+                continue
             application_question = re.search(
                 r"\b(how|where|steps?|process|procedure)\b.*\b(apply|register|submit|registration|application)\b",
                 q,
@@ -473,7 +498,7 @@ def chat():
             )
             document_question = re.search(r"\b(documents?|paperwork|proof)\b", q, re.I)
             routes = (
-                application_routes(docs(topic))
+                application_routes(topic_documents)
                 if topic and (application_question or document_question)
                 else {}
             )

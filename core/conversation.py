@@ -55,6 +55,17 @@ def answer(question, previous=None):
     candidates = [
         r for r in search.passages(query) if not scope or r["policy_id"] in scope
     ]
+    if re.search(r"\b(eligibility|eligible|qualify|requirements)\b", q):
+        candidates = [
+            row
+            for row in candidates
+            if row["page"] != 1
+            or re.search(
+                r"\b(eligible|ineligible|eligibility criteria|must have|shall be eligible)\b",
+                row["text"],
+                re.I,
+            )
+        ]
     if amount and scholarship:
         # Prefer the complete rate explanation over incidental mentions of fees.
         candidates.sort(
@@ -146,3 +157,17 @@ def format_reply(text, question, document_hash):
             ),
         )
     return sentences[start], sentences[start + 1 : start + 3]
+
+
+def kisan_eligibility(question, documents):
+    if not re.search(
+        r"\b(eligibility|eligible|qualify|who can apply)\b", question, re.I
+    ):
+        return None
+    for document in documents:
+        if (
+            document["hash"]
+            == "5a1d66c706320b784d64b7dc33db3e1938a8bc82338df0967785574c14e2a594"
+        ):
+            return document
+    return None

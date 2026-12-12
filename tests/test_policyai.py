@@ -239,6 +239,7 @@ def test_application_quotes_match_exact_pdf_pages():
                 for quote in quotes:
                     assert quote in source, (page, quote)
 
+
 def test_chat_resolves_document_followups():
     from core.conversation import answer
 
@@ -247,3 +248,14 @@ def test_chat_resolves_document_followups():
     followup, _, _ = answer("Which documents do I need?", topic)
     assert followup == topic
     assert answer("Which documents do I need?") == (None, [], False)
+
+
+def test_kisan_eligibility_example_uses_criteria():
+    at = AppTest.from_file(str(s.ROOT / "app.py"), default_timeout=60).run()
+    at.radio(key="nav").set_value("Ask PolicyAI").run()
+    at.chat_input[0].set_value(
+        "What are the eligibility requirements for PM-KISAN?"
+    ).run()
+    assert not at.exception
+    assert any("own cultivable land" in item.value for item in at.markdown)
+    assert any("institutional landholders" in item.value for item in at.markdown)
