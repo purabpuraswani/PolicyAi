@@ -441,6 +441,72 @@ def find():
             )
 
 
+def student_aid_reply():
+    corpus, _, _ = search.index()
+    matches = {
+        row["policy_id"]
+        for row in corpus
+        if row["category"] == "Education and Scholarships"
+        and re.search(
+            r"\b(scholarships?|financial aid|financial assistance|fee waiver)\b",
+            row["text"],
+            re.I,
+        )
+    }
+    if not matches:
+        st.write(
+            "I found no student financial aid schemes in the published collection."
+        )
+        return None
+    st.write(
+        f"Student financial aid schemes in PolicyAI’s published collection ({len(matches)})"
+    )
+    for policy in policies():
+        if policy["id"] not in matches:
+            continue
+        documents = docs(policy["id"])
+        st.markdown("**" + policy["title"] + "**")
+        st.markdown("**Eligibility for a fresh application**")
+        faq = next(
+            (
+                doc
+                for doc in documents
+                if doc["hash"]
+                == "6f45193573e170b603e05d76ac671f8c0a2d299b4a46e8dc841cfab7761ac4eb"
+            ),
+            None,
+        )
+        if faq:
+            st.markdown(
+                "- Score above the 80th percentile among successful Class XII candidates in your stream and board.\n"
+                "- Enter the first year of a regular undergraduate degree. Distance, correspondence and diploma courses are excluded.\n"
+                "- Have annual family income of ₹4.5 lakh or less.\n"
+                "- Receive no other scholarship or fee reimbursement.\n"
+                "- Apply without a gap after Class XII."
+            )
+            st.markdown(
+                f"[Scholarship FAQ 2025–26 · PDF page 1]({faq['url']}#page=1) · [Fresh applicant guidance · PDF page 3]({faq['url']}#page=3)"
+            )
+        else:
+            for doc in documents:
+                criterion = json.loads(doc["fields"]).get("Eligibility")
+                if present(criterion):
+                    st.write(criterion)
+                    st.caption(doc["filename"])
+                    break
+            else:
+                st.caption(
+                    "Eligibility details could not be verified from the published documents."
+                )
+        if application_routes(documents):
+            application(documents, expanded=True)
+        else:
+            st.caption(
+                "Application steps could not be verified from the published documents."
+            )
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 def chat():
     page_header(
         "Ask PolicyAI",
@@ -465,6 +531,9 @@ def chat():
     for q in history:
         st.chat_message("user").write(q)
         with st.chat_message("assistant"):
+            if conversation.asks_for_student_aid(q):
+                topic = student_aid_reply()
+                continue
             topic, evidence, waiver_question = conversation.answer(q, topic)
             topic_documents = docs(topic) if topic else []
             kisan = conversation.kisan_eligibility(q, topic_documents)

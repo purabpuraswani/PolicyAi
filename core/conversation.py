@@ -171,3 +171,17 @@ def kisan_eligibility(question, documents):
         ):
             return document
     return None
+
+
+def asks_for_student_aid(question):
+    return bool(
+        re.search(
+            r"\b(student\w*|college|university|education|school)\b", question, re.I
+        )
+        and re.search(
+            r"\b(financial aid|financial assistance|funding|scholarships?|fee waivers?)\b",
+            question,
+            re.I,
+        )
+        and re.search(r"\b(list|all|which|what schemes|find)\b", question, re.I)
+    )

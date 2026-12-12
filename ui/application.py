@@ -132,10 +132,10 @@ def application_routes(documents):
     return routes
 
 
-def application(documents):
+def application(documents, *, expanded=False):
     routes = application_routes(documents)
     if routes:
-        with st.expander("How to apply"):
+        with st.expander("How to apply", expanded=expanded):
             for route, (doc, steps) in routes.items():
                 st.markdown("**" + route + "**")
                 st.caption(

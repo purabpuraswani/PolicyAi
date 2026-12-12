@@ -259,3 +259,19 @@ def test_kisan_eligibility_example_uses_criteria():
     assert not at.exception
     assert any("own cultivable land" in item.value for item in at.markdown)
     assert any("institutional landholders" in item.value for item in at.markdown)
+
+
+def test_student_aid_request_switches_topic_and_answers_both_parts():
+    at = AppTest.from_file(str(s.ROOT / "app.py"), default_timeout=60).run()
+    at.radio(key="nav").set_value("Ask PolicyAI").run()
+    at.chat_input[0].set_value(
+        "What are the eligibility requirements for PM-KISAN?"
+    ).run()
+    at.chat_input[0].set_value(
+        "LIST ALL SCHEMES FOR FINANCIAL AID FOR STUDENT AND STEPS TO APPLY AND ELIGIBLITY REQIREMENT"
+    ).run()
+    assert not at.exception
+    answer = at.chat_message[-1]
+    assert any("80th percentile" in item.value for item in answer.markdown)
+    assert any("Post-Matric" in item.value for item in answer.markdown)
+    assert not any("land-ownership" in item.value for item in answer.markdown)
