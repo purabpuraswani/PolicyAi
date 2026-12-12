@@ -275,3 +275,15 @@ def test_student_aid_request_switches_topic_and_answers_both_parts():
     assert any("80th percentile" in item.value for item in answer.markdown)
     assert any("Post-Matric" in item.value for item in answer.markdown)
     assert not any("land-ownership" in item.value for item in answer.markdown)
+
+
+def test_farmer_discovery_gives_benefit_instead_of_unrelated_passages():
+    at = AppTest.from_file(str(s.ROOT / "app.py"), default_timeout=60).run()
+    at.radio(key="nav").set_value("Ask PolicyAI").run()
+    at.chat_input[0].set_value(
+        "list the scheme for farmer and aid taht can be provided?"
+    ).run()
+    assert not at.exception
+    answer = "\n".join(item.value for item in at.chat_message[-1].markdown)
+    assert "Kisan" in answer and "6,000 per year" in answer and "PDF page 2" in answer
+    assert "Awas" not in answer and "utilisation certificate" not in answer.lower()

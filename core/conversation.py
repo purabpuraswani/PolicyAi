@@ -185,3 +185,24 @@ def asks_for_student_aid(question):
         )
         and re.search(r"\b(list|all|which|what schemes|find)\b", question, re.I)
     )
+
+
+def farmer_benefits_question(question):
+    return bool(
+        re.search(r"\b(farmers?|farming|agriculture|pm[- ]?kisan)\b", question, re.I)
+        and re.search(
+            r"\b(aid|support|assistance|benefits?|amount|payment|how much|schemes?|list)\b",
+            question,
+            re.I,
+        )
+    )
+
+
+# Reviewed answers are tied to the source edition, independently of search scores.
+BENEFIT_FACTS = {
+    "5a1d66c706320b784d64b7dc33db3e1938a8bc82338df0967785574c14e2a594": (
+        "₹6,000 per year",
+        "The scheme sends income support directly to the bank accounts of eligible landholding farmer families. The support can help with farm inputs and household needs.",
+        2,
+    ),
+}

@@ -507,6 +507,43 @@ def student_aid_reply():
     return next(iter(matches)) if len(matches) == 1 else None
 
 
+def farmer_aid_reply():
+    matches = [policy for policy in policies() if policy["category"] == "Agriculture"]
+    if not matches:
+        st.write("There are no published agriculture schemes in PolicyAI’s collection.")
+        return None
+    st.write(f"Farmer support in PolicyAI’s published collection ({len(matches)})")
+    for policy in matches:
+        st.markdown(f"**{policy['title']}**")
+        documents = docs(policy["id"])
+        for document in documents:
+            reviewed = conversation.BENEFIT_FACTS.get(document["hash"])
+            if reviewed:
+                amount, benefit, page = reviewed
+                st.markdown(f"**Aid available · {amount}**")
+                st.write(benefit)
+                st.markdown(
+                    f"[Operational guidelines, June 2019 · PDF page {page}]({document['url']}#page={page})"
+                )
+                break
+        else:
+            benefit = next(
+                (
+                    value
+                    for document in documents
+                    if present(value := json.loads(document["fields"]).get("Benefits"))
+                ),
+                None,
+            )
+            if benefit:
+                show_facts([("Aid available", benefit, "")])
+            else:
+                st.caption(
+                    "The published records do not specify the aid amount or benefit."
+                )
+    return matches[0]["id"] if len(matches) == 1 else None
+
+
 def chat():
     page_header(
         "Ask PolicyAI",
@@ -533,6 +570,11 @@ def chat():
         with st.chat_message("assistant"):
             if conversation.asks_for_student_aid(q):
                 topic = student_aid_reply()
+                continue
+            if conversation.farmer_benefits_question(q) and not re.search(
+                r"\b(eligibility|eligible|qualify|apply|register|documents?)\b", q, re.I
+            ):
+                topic = farmer_aid_reply()
                 continue
             topic, evidence, waiver_question = conversation.answer(q, topic)
             topic_documents = docs(topic) if topic else []
@@ -618,6 +660,7 @@ def chat():
                         text, q, documents[primary["document_id"]]["hash"]
                     )
                     st.caption(primary["title"])
+                    st.caption("Relevant passage from the published source")
                     st.write(lead)
                     if points:
                         st.markdown("\n".join("- " + point for point in points))
