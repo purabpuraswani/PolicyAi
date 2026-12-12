@@ -1,5 +1,5 @@
 from core import conversation
-from ui.application import application, present
+from ui.application import application, application_routes, present
 from ui.layout import facts as show_facts, page_header
 import json
 import re
@@ -461,10 +461,50 @@ def chat():
     if prompt:
         history.append(prompt)
     topic = None
+    published_titles = {p["id"]: p["title"] for p in policies()}
     for q in history:
         st.chat_message("user").write(q)
         with st.chat_message("assistant"):
             topic, evidence, waiver_question = conversation.answer(q, topic)
+            application_question = re.search(
+                r"\b(how|where|steps?|process|procedure)\b.*\b(apply|register|submit|registration|application)\b",
+                q,
+                re.I,
+            )
+            document_question = re.search(r"\b(documents?|paperwork|proof)\b", q, re.I)
+            routes = (
+                application_routes(docs(topic))
+                if topic and (application_question or document_question)
+                else {}
+            )
+            if document_question and not application_question:
+                document_routes = {}
+                for route, (document, steps) in routes.items():
+                    preparation = [
+                        step
+                        for step in steps
+                        if step[0].startswith(
+                            ("Prepare", "Gather", "If you have no ration card")
+                        )
+                    ]
+                    if preparation:
+                        document_routes[route] = (document, preparation)
+                routes = document_routes
+            if routes:
+                st.caption(published_titles[topic])
+                for route, (document, steps) in routes.items():
+                    st.markdown("**" + route + "**")
+                    for number, (step, page) in enumerate(steps, 1):
+                        st.write(f"{number}. {step}")
+                        if page:
+                            label = f"{document['filename']} · PDF viewer page {page}"
+                            if document["url"].startswith("https://"):
+                                st.markdown(
+                                    f"[{label}]({document['url'].split('#')[0]}#page={page})"
+                                )
+                            else:
+                                st.caption(label)
+                continue
             if evidence:
                 groups = {}
                 for row in evidence:
@@ -501,9 +541,14 @@ def chat():
                             )
                             st.text(page)
             else:
-                st.write(
-                    "I could not find enough information in the available policy documents to answer this question."
-                )
+                if topic:
+                    st.write(
+                        f"I couldn't verify that detail for {published_titles[topic]} in the available sources."
+                    )
+                else:
+                    st.write(
+                        "Which scheme are you asking about? Tell me its name and what you need to know."
+                    )
 
 
 def saved():

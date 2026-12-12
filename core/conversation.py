@@ -11,7 +11,7 @@ ALIASES = {
     "Pradhan Mantri Kaushal Vikas Yojana 4.0": ("pmkvy", "kaushal vikas"),
 }
 FOLLOWUP = re.compile(
-    r"\b(it|its|this|that|these|those|they|amount|much|waiver|waived|vaiwed|documents?|apply|eligibility|renewal|deadline|benefits?)\b",
+    r"\b(it|its|this|that|these|those|they|amount|much|waiver|waived|vaiwed|documents?|apply|eligibility|renewal|deadline|benefits?|register|registration|qualify|eligible|paperwork|proof|submit|cover|pay)\b",
     re.I,
 )
 
@@ -29,17 +29,28 @@ def answer(question, previous=None):
         )
     }
     broad = bool(
-        re.search(r"\b(which|other|compare|available schemes|what schemes)\b", q)
+        re.search(
+            r"\b(other|compare|available schemes|what schemes|which schemes)\b", q
+        )
     )
     scope = named or (
         {previous} if previous in titles and FOLLOWUP.search(q) and not broad else set()
     )
+    if (
+        not scope
+        and not broad
+        and re.fullmatch(
+            r"(?:what |which |and |how |can |do |i |the |are |is |to |you |tell |me |about )*(?:documents?|eligibility|eligible|qualify|amount|benefits?|apply|register|deadline)(?: do i need| required| for it| please)?[?.!]*",
+            q.strip(),
+        )
+    ):
+        return None, [], False
     scholarship = any("scholarship" in titles[pid].lower() for pid in scope)
     amount = bool(re.search(r"\b(amount|much|waived|waiver|rate)\b", q))
     query = q
     if amount and scholarship:
         query += " rate of scholarship per annum graduation level amount"
-    elif re.search(r"\bapply\b", q):
+    elif re.search(r"\b(apply|register|submit)\b", q):
         query += " application registration procedure"
     candidates = [
         r for r in search.passages(query) if not scope or r["policy_id"] in scope

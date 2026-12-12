@@ -119,7 +119,7 @@ def present(value):
     }
 
 
-def application(documents):
+def application_routes(documents):
     routes = {}
     for doc in documents:
         field = json.loads(doc["fields"]).get("Application process", "")
@@ -129,6 +129,11 @@ def application(documents):
                 routes[route] = (doc, steps)
         elif present(field):
             routes[doc["filename"]] = (doc, [(field.strip(), None)])
+    return routes
+
+
+def application(documents):
+    routes = application_routes(documents)
     if routes:
         with st.expander("How to apply"):
             for route, (doc, steps) in routes.items():

@@ -238,3 +238,12 @@ def test_application_quotes_match_exact_pdf_pages():
                 source = " ".join(pdf[page - 1].get_text().split())
                 for quote in quotes:
                     assert quote in source, (page, quote)
+
+def test_chat_resolves_document_followups():
+    from core.conversation import answer
+
+    topic, evidence, _ = answer("How do I register for PM Vishwakarma?")
+    assert topic and evidence
+    followup, _, _ = answer("Which documents do I need?", topic)
+    assert followup == topic
+    assert answer("Which documents do I need?") == (None, [], False)
