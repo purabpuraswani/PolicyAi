@@ -206,3 +206,54 @@ BENEFIT_FACTS = {
         2,
     ),
 }
+
+
+QUESTION_FIELDS = {
+    "Eligibility": r"eligib\w*|qualif\w*|who can apply|who can get|who can receive|requirements?",
+    "Benefits": r"benefits?|financial aid|aid|assistance|how much|amount|payment|what (?:do|will) i get|what (?:does it|do they) (?:give|offer)",
+    "Required documents": r"documents?|paperwork|what (?:should|do) i (?:bring|prepare|upload)|proof",
+    "Application process": r"how (?:can|do|to) .*?(?:apply|register|enrol|sign up)|steps? to apply|where .*?(?:apply|register)|application (?:steps|process|procedure)|how to apply",
+    "Exclusions": r"exclusions?|excluded|who cannot apply|ineligible",
+    "Beneficiaries": r"who is (?:it|the scheme) for|who (?:is|are) (?:supported|covered)",
+}
+
+
+def requested_fields(question):
+    return [
+        field
+        for field, pattern in QUESTION_FIELDS.items()
+        if re.search(r"\b(?:" + pattern + r")\b", question, re.I)
+    ]
+
+
+def structured_targets(question, previous, policies):
+    q = question.lower()
+    named = [
+        policy
+        for policy in policies
+        if any(
+            re.search(r"\b" + re.escape(name.lower()) + r"\b", q)
+            for name in (policy["title"], *ALIASES.get(policy["title"], ()))
+        )
+    ]
+    if named:
+        return named
+    audiences = {
+        "Agriculture": r"farmers?|farming|agricultur\w*",
+        "Education and Scholarships": r"students?|college|university|scholarships?",
+        "Housing": r"housing|rent|home buyers?|urban households?",
+        "Entrepreneurship and Artisan Support": r"artisans?|craftspeople|craftsperson|traditional trades?",
+        "Employment and Skill Development": r"job seekers?|vocational|skill training|employment",
+        "Healthcare": r"healthcare|medical assistance",
+        "Financial Assistance": r"financial assistance",
+    }
+    categories = {
+        category
+        for category, terms in audiences.items()
+        if re.search(r"\b(?:" + terms + r")\b", q)
+    }
+    if categories:
+        return [policy for policy in policies if policy["category"] in categories]
+    if re.search(r"\b(all schemes|list schemes|available schemes)\b", q):
+        return policies
+    return [policy for policy in policies if policy["id"] == previous]

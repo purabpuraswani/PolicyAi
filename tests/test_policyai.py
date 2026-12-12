@@ -287,3 +287,14 @@ def test_farmer_discovery_gives_benefit_instead_of_unrelated_passages():
     answer = "\n".join(item.value for item in at.chat_message[-1].markdown)
     assert "Kisan" in answer and "6,000 per year" in answer and "PDF page 2" in answer
     assert "Awas" not in answer and "utilisation certificate" not in answer.lower()
+
+
+def test_chat_routes_unseen_multi_part_request():
+    from core.conversation import requested_fields, structured_targets
+    from ui.citizen import policies
+
+    question = "What paperwork should a craftsperson bring, and where do I apply?"
+    assert requested_fields(question) == ["Required documents", "Application process"]
+    assert [p["title"] for p in structured_targets(question, 2, policies())] == [
+        "PM Vishwakarma"
+    ]

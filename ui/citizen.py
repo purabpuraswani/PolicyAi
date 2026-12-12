@@ -544,6 +544,34 @@ def farmer_aid_reply():
     return matches[0]["id"] if len(matches) == 1 else None
 
 
+def structured_reply(question, previous, published, fields):
+    targets = conversation.structured_targets(question, previous, published)
+    if not targets:
+        st.write(
+            "I couldn’t identify a published scheme for that request. Name the scheme or tell me who needs support."
+        )
+        return None
+    for policy in targets:
+        st.markdown(f"**{policy['title']}**")
+        documents = docs(policy["id"])
+        for field in fields:
+            if field == "Application process" and application_routes(documents):
+                application(documents, expanded=True)
+                continue
+            st.markdown(f"**{field}**")
+            for document in documents:
+                value = json.loads(document["fields"]).get(field)
+                if present(value):
+                    st.write(value.strip())
+                    st.caption(f"Source · {document['filename']}")
+                    break
+            else:
+                st.caption(
+                    "I couldn’t verify this detail from the published documents."
+                )
+    return targets[0]["id"] if len(targets) == 1 else None
+
+
 def chat():
     page_header(
         "Ask PolicyAI",
@@ -564,7 +592,8 @@ def chat():
     if prompt:
         history.append(prompt)
     topic = None
-    published_titles = {p["id"]: p["title"] for p in policies()}
+    published = policies()
+    published_titles = {p["id"]: p["title"] for p in published}
     for q in history:
         st.chat_message("user").write(q)
         with st.chat_message("assistant"):
@@ -576,7 +605,13 @@ def chat():
             ):
                 topic = farmer_aid_reply()
                 continue
-            topic, evidence, waiver_question = conversation.answer(q, topic)
+            fields = conversation.requested_fields(q)
+            targets = conversation.structured_targets(q, topic, published)
+            if len(fields) > 1 or (fields and len(targets) != 1):
+                topic = structured_reply(q, topic, published, fields)
+                continue
+            previous = targets[0]["id"] if fields and targets else topic
+            topic, evidence, waiver_question = conversation.answer(q, previous)
             topic_documents = docs(topic) if topic else []
             kisan = conversation.kisan_eligibility(q, topic_documents)
             if kisan:
@@ -640,6 +675,16 @@ def chat():
                                 )
                             else:
                                 st.caption(label)
+                continue
+            if fields and fields != ["Benefits"]:
+                topic = structured_reply(q, previous, published, fields)
+                continue
+            if (
+                fields == ["Benefits"]
+                and targets
+                and "Scholarship" not in targets[0]["title"]
+            ):
+                topic = structured_reply(q, previous, published, fields)
                 continue
             if evidence:
                 groups = {}
